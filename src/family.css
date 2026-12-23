@@ -1,0 +1,30 @@
+.family-panel{padding:18px;background:#f8f8ff;border:1px solid #e7e4fa;border-radius:20px;color:#3a3955;overflow-wrap:anywhere;word-break:keep-all}
+.family-heading,.family-actions,.family-privacy,.family-address,.family-invite{display:flex;align-items:center;gap:9px}
+.family-heading{margin-bottom:12px}
+.family-heading h3{font-size:17px;flex:1;letter-spacing:-.035em}
+.family-heading .icon-btn{height:34px;width:34px;color:#686580}
+.family-symbol{background:#ece7ff;color:#6d50db;display:grid;place-items:center;width:33px;height:33px;border-radius:12px;flex:none}
+.family-panel p,.family-panel small{font-size:14px;line-height:1.55;margin:8px 0 0}
+.family-panel small{font-size:13px;color:#676485;display:block}
+.family-panel .family-address{font-size:15px;word-break:break-all;color:#5746ab;line-height:1.5}
+.family-panel svg{flex:none}
+.account .family-panel label{margin-top:15px;font-size:14px;font-weight:650}
+.family-panel input{font-size:16px;margin-top:3px;background:white;width:100%}
+.account .family-panel .full,.family-confirm .family-actions{margin-top:12px}
+.family-actions>*{flex:1;min-height:44px;border-radius:13px;font-size:15px}
+.family-actions .tint{background:#eeebfc}
+.family-actions .family-remove{font-weight:620;color:#a43647;background:#ffeaec}
+.family-panel .family-sub{color:#79647c;text-decoration:underline;text-underline-offset:3px;min-height:39px;margin-top:7px;font-size:14px}
+.family-panel .family-privacy{border-top:1px solid #e5e3f4;color:#625f81;font-size:13px;margin-top:13px;padding-top:12px;line-height:1.55;align-items:flex-start}
+.family-privacy svg{color:#7565cc;margin-top:2px}
+.account-info>div{min-width:0;overflow-wrap:anywhere}
+.family-link.account-btn{gap:6px;color:#654cd0;background:var(--tint);border-color:#e4defe}
+.family-invite{justify-content:space-between;padding:12px 16px;border-radius:15px;background:#eeeaff;color:#523ca9;line-height:1.45;font-size:15px;font-weight:600;margin:15px 0 0}
+.family-invite>span{flex:1;word-break:keep-all}
+.family-invite .tint{background:white;padding:0 14px;min-height:40px}
+.family-invite svg{flex:none}
+@media(max-width:630px){
+ .family-panel{padding:14px}
+ .account-btn.family-link b{display:inline;font-weight:620;font-size:12px}
+ .family-invite{font-size:14px;gap:8px;padding:10px 11px}
+}

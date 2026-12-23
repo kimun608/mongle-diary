@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /diaries/{uid} {
+      // Only the authenticated server can write the link. A pending invitation
+      // never grants access to the owner's document or to the invitee's diary.
+      function familyMember() {
+        let link = get(/databases/$(database)/documents/family/main).data;
+        return link.ownerUid == uid
+          && link.memberUid == request.auth.uid
+          && link.memberEmail == request.auth.token.email.lower();
+      }
+
+      function canAccess() {
+        return request.auth != null
+          && request.auth.token.firebase.sign_in_provider == 'google.com'
+          && request.auth.token.email_verified == true
+          && (request.auth.uid == uid || familyMember());
+      }
+
+      function validDiary() {
+        let data = request.resource.data;
+        let state = data.state;
+        return data.keys().hasOnly(['state', 'version'])
+          && data.version is int
+          && state is map
+          && state.keys().hasOnly(['demo', 'profile', 'entries', 'checks'])
+          && state.demo is bool
+          && state.profile is map
+          && state.profile.keys().hasOnly(['name', 'birth'])
+          && state.profile.name is string
+          && state.profile.name.size() > 0
+          && state.profile.name.size() <= 10
+          && state.profile.birth is string
+          && state.profile.birth.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && state.entries is list
+          && state.checks is map;
+      }
+
+      allow get: if canAccess();
+      allow create: if canAccess() && validDiary() && request.resource.data.version == 1;
+      allow update: if canAccess() && validDiary()
+        && request.resource.data.version == resource.data.version + 1;
+    }
+  }
+}

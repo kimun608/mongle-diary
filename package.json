@@ -1,0 +1,34 @@
+{
+  "name": "mongle-diary",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "build:firebase": "vite build --mode firebase --outDir dist-firebase",
+    "preview": "vite preview --host 127.0.0.1",
+    "start": "node launch.js",
+    "test:browser": "npm run build && node tests/browser.mjs && node tests/login-browser.mjs && node tests/flows.mjs && node tests/chat-browser.mjs && node tests/family-browser.mjs && node tests/quick-browser.mjs && node tests/growth-browser.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "firebase": "^13.5.1",
+    "google-auth-library": "^11.4.1",
+    "lucide-react": "^1.94.0",
+    "pretendard": "^1.3.9",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.2.0",
+    "playwright": "^1.66.1",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6",
+    "vite": "^7.3.8",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@4.59.0"
+  },
+  "private": true
+}

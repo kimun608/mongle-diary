@@ -1,0 +1,4 @@
+node_modules/
+shared-chat.js
+.secret*
+.env*

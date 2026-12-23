@@ -1,0 +1,133 @@
+/* Keep the composer still when the first reply adds the clear-history button. */
+dialog.chat .chat-bottom { min-height:34px }
+dialog.chat .chat-scroll { overscroll-behavior:contain; overflow-anchor:none }
+.chat-invite {
+  display:flex; align-items:center; gap:10px;
+  background:var(--tint); color:#53448b; border-radius:14px;
+  padding:7px 9px 7px 14px; font-size:14px; line-height:1.45; word-break:keep-all;
+}
+.chat-invite span { flex:1 }
+.chat-invite .tint { min-height:40px; padding:0 12px; background:white; font-size:14px }
+.chat .connect-panel .chat-invite { margin-top:6px }
+dialog.chat .ask { display:flex; align-items:center; gap:8px }
+dialog.chat .ask input { flex:1; min-width:0; padding-right:52px }
+dialog.chat .ask .chat-mic {
+  position:static;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:var(--tint);
+  color:var(--purple);
+}
+dialog.chat .ask .chat-mic[aria-pressed=true] {
+  color:#b03759;
+  background:#ffe6ef;
+  box-shadow:0 0 0 3px #fff4f7;
+}
+dialog.chat .mic-notice {
+  display:flex;
+  align-items:center;
+  flex-shrink:0;
+  color:var(--secondary);
+  font-size:13px;
+  line-height:1.45;
+  min-height:34px;
+  margin-bottom:10px;
+}
+
+@media (max-width:630px), (pointer:coarse) {
+  html:has(dialog.chat[open]) { overflow:hidden; overscroll-behavior:none }
+  dialog.chat[open] {
+    position:fixed;
+    inset:var(--chat-offset,0px) 0 auto;
+    height:var(--chat-height,100dvh);
+    width:100%;
+    max-height:none;
+    max-width:none;
+    margin:0;
+    border-radius:0;
+    overflow:hidden;
+    animation:none;
+    container:chat-window / size;
+  }
+  dialog.chat .modal-body {
+    --edge:clamp(13px,4vw,24px);
+    --top:env(safe-area-inset-top,0px);
+    --right:max(var(--edge),env(safe-area-inset-right,0px));
+    --bottom:max(9px,env(safe-area-inset-bottom,0px));
+    position:relative;
+    height:100%;
+    max-height:none;
+    max-width:720px;
+    min-height:0;
+    margin:auto;
+    padding:var(--top) var(--right) var(--bottom) max(var(--edge),env(safe-area-inset-left,0px));
+    overflow:hidden;
+  }
+  dialog.chat .modal-body > * { flex-shrink:0; min-width:0 }
+  dialog.chat[data-keyboard] .modal-body { --bottom:6px }
+  dialog.chat .modal-top { position:static; padding:9px 0; z-index:auto }
+  dialog.chat .modal-top .icon-btn { width:40px; height:40px }
+  dialog.chat .chat-status { gap:4px; margin-bottom:5px }
+  dialog.chat .chat-status .badge { min-height:30px; max-width:50%; overflow:hidden }
+  dialog.chat .connect-panel, dialog.chat .hint {
+    max-height:32%;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+  dialog.chat .chat-scroll {
+    flex:1 1 0;
+    min-height:0;
+    height:auto;
+    margin:10px 0;
+    overflow:auto;
+  }
+  dialog.chat .bubble { margin:14px 0 }
+  dialog.chat .bubble img { width:34px; height:34px; flex:none }
+  dialog.chat .bubble p { min-width:0; padding:11px 14px }
+  dialog.chat .suggest {
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+    gap:7px;
+    margin:0 0 9px;
+    padding:0;
+  }
+  dialog.chat .suggest::-webkit-scrollbar { display:none }
+  dialog.chat .suggest button { min-height:37px; padding:8px 13px }
+  dialog.chat .mic-notice { min-height:37px; margin-bottom:9px }
+  dialog.chat .suggest button:focus-visible { outline-offset:-3px }
+  dialog.chat .ask input { height:52px; font-size:16px }
+  dialog.chat .ask button { width:40px; height:40px; right:6px; top:6px }
+  dialog.chat .chat-bottom { margin-top:4px }
+  dialog.chat .hint { margin:0 0 7px; max-height:18% }
+
+  /* Use the keyboard-adjusted height, even when the layout viewport is unchanged. */
+  @container chat-window (max-height:550px) {
+    .chat-invite { padding:3px 5px 3px 9px; font-size:12px; gap:6px }
+    .chat-invite .tint { font-size:13px; min-height:34px; padding:0 10px }
+    dialog.chat .modal-top { padding:2px 0 }
+    dialog.chat .modal-top h2 { font-size:18px }
+    dialog.chat .chat-status { position:absolute; top:calc(var(--top) + 7px); right:calc(var(--right) + 40px); max-width:42%; z-index:1 }
+    dialog.chat .chat-status small { display:none }
+    dialog.chat .chat-status .badge { max-width:100% }
+    dialog.chat .privacy-message, dialog.chat .connect-inline { font-size:12px; line-height:1.4; margin:0 }
+    dialog.chat .chat-scroll { margin:5px 0 }
+    dialog.chat .bubble { margin:9px 0 }
+    dialog.chat .suggest { margin-bottom:6px }
+    dialog.chat .suggest button { min-height:32px; padding:6px 10px }
+    dialog.chat .mic-notice { min-height:32px; margin-bottom:6px; font-size:12px }
+    dialog.chat .ask input { height:46px }
+    dialog.chat .ask button { top:3px; right:4px }
+    dialog.chat .chat-bottom { margin-top:0 }
+  }
+  @container chat-window (max-height:355px) {
+    dialog.chat .suggest { display:none }
+  }
+  @container chat-window (max-height:250px) {
+    dialog.chat .chat-bottom { display:none }
+    dialog.chat .modal-body:has(.connect-panel) .chat-scroll { display:none }
+    dialog.chat .connect-panel { flex:1; max-height:none; min-height:0; margin-bottom:5px }
+  }
+}

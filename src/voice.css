@@ -1,0 +1,36 @@
+.sort-status:not(:empty) { display:flex; flex-wrap:wrap; align-items:center; margin:10px 3px 3px; gap:5px 10px; }
+.sort-status span { display:flex; align-items:center; gap:6px; color:#6654b5; font-size:14px; font-weight:580; line-height:1.5; }
+.sort-status svg { flex:none; }
+.sort-status .link { min-height:38px; font-size:14px; font-weight:640; gap:5px; }
+.sort-status small { font-size:12px; color:var(--secondary); }
+.sort-status.note-sort { margin:6px 0 15px; justify-content:center; text-align:center; }
+.voice-choices { display: flex; gap: 6px; align-items: center; overflow: auto; padding: 3px 0; flex: none; }
+.voice-choices small { white-space: nowrap; }
+.voice-choices button {
+  position: static; padding: 9px 12px; min-height: 38px; color: #5e49bc; background: #f0ecff;
+  font-size: 14px; font-weight: 630; border-radius: 11px;
+}
+.voice-choices button { display: block; flex: none; max-width: 88%; overflow: hidden; text-overflow: ellipsis; }
+.spoken-item {
+  margin: 9px 0 0;
+  background: white; border: 1px solid #e9e9f3; border-radius: 14px;
+}
+.spoken-item > summary {
+  cursor: pointer; display:flex; align-items:center; flex-wrap:wrap; min-height: 58px;
+  gap: 9px; padding: 10px 14px; font-size: 15px; list-style: none;
+}
+.spoken-item > summary::-webkit-details-marker { display: none; }
+.spoken-item > summary > .spot { width: 33px; }
+.spoken-item > summary > time { font-variant-numeric:tabular-nums; color:#666d84; font-size:14px; }
+.spoken-item > summary > svg:last-child { margin-left:auto; color:#777e92; }
+.spoken-item[open] > summary > svg:last-child { transform: rotate(180deg); }
+.spoken-item > summary > b { font-size: 16px; }
+.editor .spoken-item > .draft { border:0; margin:0; padding-top:0; }
+.voice-entry.listening b {display:inline-flex;align-items:center;gap:8px;}
+.voice-entry.listening b::before {content:'';width:9px;height:9px;border-radius:50%;background:#f25676;box-shadow:0 0 0 4px #ffe3ed}
+.voice-entry.listening textarea { border-color:#b49af7; }
+@media(max-width:375px){
+  .spoken-item > summary { padding:8px 10px; gap:7px }
+  .spoken-item > summary > b { font-size:14px }
+  .spoken-item > summary > .spot { width:27px }
+}
